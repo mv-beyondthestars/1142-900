@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The mission · Beyond the Stars Program</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@700&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top"><div class="wrap">
+  <a class="logo" href="index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="none" stroke="#f3d3a4" stroke-width="2"/><path d="M4 26a16 16 0 0 0 32 0z" fill="#e8633a"/><circle cx="27" cy="13" r="3" fill="#f6ecdf"/></svg>Beyond the Stars</a>
+  <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav id="nav" aria-label="Main"><ul>
+    <li><a href="index.html">Home</a></li><li><a href="mission.html">Mission</a></li><li><a href="crew.html">Crew</a></li><li><a href="technology.html">Technology</a></li><li><a href="impact.html">Why It Matters</a></li><li><a href="reference.html">Reference</a></li>
+  </ul></nav>
+</div></header>
+
+<section class="hero"><div class="wrap">
+  <p class="kicker">The mission</p>
+  <h1>Beyond the Stars: there, and back again</h1>
+  <p class="lead">A round trip to Mars takes nearly three years because Earth and Mars orbit the Sun at different speeds, forcing spacecraft to wait for rare planetary alignments to launch both ways.
+    The entire mission schedule, from launch to the journey back home, depends on how Earth and Mars move around the Sun.</p>
+</div></section>
+
+<!-- ===== Goals ===== -->
+<style>
+.goal b{display:block;font:700 44px/1 "Saira Condensed",sans-serif;color:var(--mars);margin-bottom:8px}
+.goal p{color:var(--dim);margin:0}
+</style>
+<section class="band"><div class="wrap">
+  <h2>Four mission goals</h2>
+  <div class="grid" style="margin-top:28px">
+    <div class="card goal"><b>1</b><h3>Search for signs of life</h3><p>Drill into the bottom of an ancient lake and collect rock samples that may contain signs of tiny life forms from billions of years ago.</p></div>
+    <div class="card goal"><b>2</b><h3>Live off the land</h3><p>Create oxygen to breathe and fuel for the return trip using gases from Mars, and turn underground ice into drinking water.</p></div>
+    <div class="card goal"><b>3</b><h3>Test a home on Mars</h3><p>Set up the first home on Mars and discover what people need to live there safely.</p></div>
+    <div class="card goal"><b>4</b><h3>Bring everyone home</h3><p>Make sure all six crew members stay healthy and return safely to Earth. Keeping everyone safe is the most important mission goal.</p></div>
+  </div>
+</div></section>
+
+<!-- ===== Interactive route ===== -->
+<style>
+.route{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:36px;align-items:center}
+@media(max-width:860px){.route{grid-template-columns:minmax(0,1fr)}}
+#orbits{width:100%;max-width:560px;margin:0 auto;aspect-ratio:1}
+.slide{display:flex;flex-direction:column;gap:8px;margin:20px 0}
+.slide input{width:100%;min-height:44px;accent-color:var(--mars)}
+.readout{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.readout div{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.readout b{display:block;font:700 30px/1.1 "Saira Condensed",sans-serif;color:var(--sand)}
+.readout span{font-size:14px;color:var(--dim)}
+.small{font-size:14px;color:var(--dim)}
+</style>
+<section class="band alt"><div class="wrap route">
+  <svg id="orbits" viewBox="-180 -180 360 360" role="img" aria-label="Diagram of Earth's and Mars's orbits around the Sun, with the spacecraft's curved path between them"></svg>
+  <div>
+    <h2>The route to Mars</h2>
+    <p>Spacecraft don't travel straight to Mars. 
+      They follow a curved path around the Sun that allows them to reach Mars while using less fuel. 
+      Earth and Mars line up for this journey only once every <strong>26 months</strong>, 
+      so the launch date must be carefully planned and cannot easily be changed.</p>
+    <div class="slide">
+      <label for="day"><strong>Move the slider to fly the mission</strong></label>
+      <input id="day" type="range" min="0" max="259" value="0">
+    </div>
+    <div class="readout">
+      <div><b id="dDay">Day 0</b><span>since launch</span></div>
+      <div><b id="dDist">0 million km</b><span>from Earth</span></div>
+    </div>
+    <p class="small" style="margin-top:14px">This shows a common path to Mars that saves fuel and takes about 8.5 months. 
+      The Beyond the Stars mission uses more fuel to make the trip shorter, taking about 7 months. 
+      The orbits are shown to scale, but the planets are not.</p>
+  </div>
+</div></section>
+
+<!-- ===== Timeline ===== -->
+<style>
+.steps{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:0}
+.steps li{display:grid;grid-template-columns:140px minmax(0,1fr);gap:20px;padding:20px 0;border-bottom:1px solid var(--line)}
+.steps time{font:700 22px/1.2 "Saira Condensed",sans-serif;color:var(--mars)}
+.steps h3{margin-bottom:4px}
+.steps p{margin:0;color:var(--dim)}
+@media(max-width:600px){.steps li{grid-template-columns:minmax(0,1fr);gap:4px}}
+</style>
+<section class="band"><div class="wrap">
+  <h2>Mission timeline</h2>
+  <ol class="steps" id="steps"></ol>
+</div></section>
+
+<footer><div class="wrap"><p>© <span id="year"></span> Beyond the Stars. Beyond is a fictional space program created for a website design project.</p></div></footer>
+
+<script src="site.js"></script>
+<script>
+{
+  // ===== Timeline: the steps are kept in a list, then turned into HTML =====
+  const STEPS = [
+    ['Nov 2041', 'Launch', 'The crew leaves Earth in the Pathfinder spacecraft when the planets are in the right position for the trip, that happens every 26 months.'],
+    ['Nov 2041 – Jun 2042', 'Cruise to Mars', 'The crew spends seven months traveling through space. They exercise for two hours every day to keep their muscles and bones strong in low gravity.'],
+    ['Jun 2042', 'Arrival and landing', 'Pathfinder reaches Mars and enters orbit around the planet. The crew boards the lander and safely lands near <b><i>Jezero Crater</i></b>, the site of an ancient lake.'],
+    ['Jun 2042 – Oct 2043', '500 days on the surface', 'The crew explores Mars, collects rock samples, grows food, and operates the machines that provide oxygen and water. Supplies sent ahead two years earlier are already waiting for them.'],
+    ['Oct 2043', 'Leaving Mars Behind', 'The crew boards the rocket and launches from Mars to meet Pathfinder, which is waiting in orbit.'],
+    ['Oct 2043 – May 2044', 'Cruise home', 'Seven more months in space, the return trip through space takes another seven months.'],
+    ['May 2044', 'Splashdown', 'The crew capsule parachutes into the ocean.']
+  ];
+  document.getElementById('steps').innerHTML = STEPS
+    .map(([when, title, text]) => `<li><time>${when}</time><div><h3>${title}</h3><p>${text}</p></div></li>`).join('');
+
+  // ===== Interactive orbit diagram =====
+  // Distances are in AU (1 AU = the distance from Earth to the Sun, about 150 million km).
+  const svg = document.getElementById('orbits');
+  const AU = 100;                  // 1 AU = 100 units in the drawing
+  const rE = 1, rM = 1.524;        // orbit sizes of Earth and Mars
+  const a = (rE + rM) / 2;         // the transfer path is half of an ellipse
+  const e = (rM - rE) / (rM + rE); // how stretched the ellipse is
+  const T = 259;                   // days to fly half the ellipse
+  const marsStart = Math.PI - 2 * Math.PI * T / 687; // Mars must start about 44 degrees ahead of Earth
+
+  // Draw the parts that never move: Sun, orbits, and the dashed path.
+  let path = '';
+  for (let i = 0; i <= 60; i++) {
+    const nu = Math.PI * i / 60;
+    const r = a * (1 - e * e) / (1 + e * Math.cos(nu));
+    path += (i ? 'L' : 'M') + (r * Math.cos(nu) * AU).toFixed(1) + ' ' + (-r * Math.sin(nu) * AU).toFixed(1);
+  }
+  svg.innerHTML = `
+    <circle r="${rE * AU}" fill="none" stroke="#7fc8ff" stroke-opacity=".35"/>
+    <circle r="${rM * AU}" fill="none" stroke="#e8633a" stroke-opacity=".45"/>
+    <path d="${path}" fill="none" stroke="#f3d3a4" stroke-width="2" stroke-dasharray="5 6"/>
+    <circle r="14" fill="#ffc24d"/><circle r="22" fill="#ffc24d" opacity=".2"/>
+    <text y="34" text-anchor="middle" fill="#c3b1a3" font-size="11">Sun</text>
+    <g id="earth"><circle r="7" fill="#4aa3ff"/><text y="-12" text-anchor="middle" fill="#f6ecdf" font-size="12">Earth</text></g>
+    <g id="mars2"><circle r="6" fill="#e8633a"/><text y="-12" text-anchor="middle" fill="#f6ecdf" font-size="12">Mars</text></g>
+    <g id="ship"><polygon points="7,0 -5,-4 -5,4" fill="#ffffff"/></g>`;
+
+  const place = (id, x, y, turn) => {
+    document.getElementById(id).setAttribute('transform', `translate(${x.toFixed(1)} ${y.toFixed(1)})` + (turn !== undefined ? ` rotate(${turn})` : ''));
+  };
+
+  function update(day) {
+    // Planets move in circles at their own speeds (Earth: 365 days per lap, Mars: 687).
+    const aE = 2 * Math.PI * day / 365, aM = marsStart + 2 * Math.PI * day / 687;
+    const ex = rE * Math.cos(aE), ey = rE * Math.sin(aE);
+    place('earth', ex * AU, -ey * AU);
+    place('mars2', rM * Math.cos(aM) * AU, -rM * Math.sin(aM) * AU);
+
+    // The ship speeds up near the Sun and slows down far away (Kepler's laws).
+    const M = Math.PI * day / T;
+    let E = M;
+    for (let i = 0; i < 8; i++) E = E - (E - e * Math.sin(E) - M) / (1 - e * Math.cos(E));
+    const nu = 2 * Math.atan2(Math.sqrt(1 + e) * Math.sin(E / 2), Math.sqrt(1 - e) * Math.cos(E / 2));
+    const r = a * (1 - e * Math.cos(E));
+    const sx = r * Math.cos(nu), sy = r * Math.sin(nu);
+    // Point the ship along its path (roughly sideways to the line from the Sun).
+    place('ship', sx * AU, -sy * AU, -(nu * 180 / Math.PI) - 90);
+
+    document.getElementById('dDay').textContent = 'Day ' + day;
+    const km = Math.hypot(sx - ex, sy - ey) * 149.6;
+    document.getElementById('dDist').textContent = Math.round(km) + ' million km';
+  }
+  const slider = document.getElementById('day');
+  slider.addEventListener('input', () => update(Number(slider.value)));
+  update(0);
+}
+</script>
+</body>
+</html>

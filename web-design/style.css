@@ -1,0 +1,61 @@
+/* ===== Horizon Program: shared styles for every page ===== */
+:root{
+  color-scheme:dark;
+  --bg:#0a0710;        /* deep space */
+  --panel:#171020;     /* cards */
+  --line:#2e2238;
+  --ink:#f6ecdf;       /* main text */
+  --dim:#c3b1a3;       /* quieter text */
+  --mars:#e8633a;      /* Mars orange: the accent */
+  --sand:#f3d3a4;      /* Martian sand: support color */
+  --sky:#7fc8ff;       /* highlight for interactive bits */
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Saira Condensed",system-ui,sans-serif;font-weight:700;line-height:1.05;margin:0 0 .4em}
+h1{font-size:clamp(40px,7vw,76px)}
+h2{font-size:clamp(30px,4.5vw,46px)}
+h3{font-size:24px}
+p{margin:0 0 1em}
+a{color:var(--sand)}
+img,svg,canvas{display:block;max-width:100%}
+button,input{font:inherit}
+:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.lead{font-size:clamp(18px,2.2vw,21px);color:var(--dim);max-width:62ch}
+.band{padding:72px 0}
+.band.alt{background:var(--panel)}
+.kicker{color:var(--mars);font-weight:700;margin:0 0 .3em}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:999px;background:var(--mars);color:#1d0800;font-weight:700;text-decoration:none;border:0;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--sand)}
+.grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:24px}
+.band.alt .card{background:var(--bg)}
+
+/* ---- Header and navigation ---- */
+.top{position:sticky;top:0;z-index:20;background:#0a0710e6;backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:68px}
+.logo{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font:700 24px "Saira Condensed",sans-serif}
+.logo svg{width:36px;height:36px}
+.menu{display:none;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+nav ul{display:flex;gap:4px;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+nav a{display:block;padding:10px 14px;border-radius:10px;color:var(--ink);text-decoration:none}
+nav a:hover{background:var(--panel)}
+nav a[aria-current=page]{background:var(--mars);color:#1d0800;font-weight:700}
+@media(max-width:860px){
+  .menu{display:block}
+  nav{position:absolute;left:0;right:0;top:68px;background:var(--bg);border-bottom:1px solid var(--line);display:none}
+  nav.open{display:block}
+  nav ul{flex-direction:column;padding:12px 20px 20px}
+}
+
+/* ---- Page header used on inner pages ---- */
+.hero{padding:72px 0 48px;background:radial-gradient(ellipse at 85% 0%,#5a2316 0%,transparent 55%),var(--bg)}
+
+/* ---- Footer ---- */
+footer{border-top:1px solid var(--line);padding:36px 0;color:var(--dim);font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between}
+footer a{color:var(--dim)}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}

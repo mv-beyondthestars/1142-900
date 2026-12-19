@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why it matters · Beyond the Stars</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@700&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top"><div class="wrap">
+  <a class="logo" href="index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="none" stroke="#f3d3a4" stroke-width="2"/><path d="M4 26a16 16 0 0 0 32 0z" fill="#e8633a"/><circle cx="27" cy="13" r="3" fill="#f6ecdf"/></svg>Beyond the Stars</a>
+  <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav id="nav" aria-label="Main"><ul>
+    <li><a href="index.html">Home</a></li><li><a href="mission.html">Mission</a></li><li><a href="crew.html">Crew</a></li><li><a href="technology.html">Technology</a></li><li><a href="impact.html">Why It Matters</a></li><li><a href="reference.html">Reference</a></li>
+  </ul></nav>
+</div></header>
+
+<section class="hero"><div class="wrap">
+  <p class="kicker">Why it matters</p>
+  <h1>A small step on Mars, a giant leap for everyone</h1>
+  <p class="lead">Sending people to Mars is hard and expensive. Here is why Horizon thinks it's worth it, for science, for life on Earth, and for the next generation of explorers. That could be you.</p>
+</div></section>
+
+<!-- ===== Three reasons ===== -->
+<style>
+.why{display:grid;gap:0;margin-top:12px}
+.why article{display:grid;grid-template-columns:120px minmax(0,1fr);gap:24px;padding:32px 0;border-bottom:1px solid var(--line)}
+.why svg{width:96px;height:96px}
+.why p{color:var(--dim);max-width:70ch}
+@media(max-width:600px){.why article{grid-template-columns:minmax(0,1fr);gap:12px}.why svg{width:72px;height:72px}}
+</style>
+<section class="band"><div class="wrap why">
+  <article>
+    <svg viewBox="0 0 96 96" aria-hidden="true"><circle cx="40" cy="40" r="26" fill="none" stroke="#e8633a" stroke-width="6"/><line x1="60" y1="60" x2="86" y2="86" stroke="#e8633a" stroke-width="8" stroke-linecap="round"/><circle cx="34" cy="36" r="5" fill="#f3d3a4"/><circle cx="46" cy="46" r="3" fill="#f3d3a4"/></svg>
+    <div><h2>Are we alone?</h2><p>Billions of years ago, Mars was warmer and wetter, with rivers and lakes. If tiny life forms lived there, their traces could be locked in the rocks. Robots can only carry small tools, but human scientists can explore faster, notice surprises and choose the best samples. Finding even one fossil microbe would mean that life might be common across the universe.</p></div>
+  </article>
+  <article>
+    <svg viewBox="0 0 96 96" aria-hidden="true"><circle cx="48" cy="48" r="38" fill="#2b5fa8"/><path d="M22 40c10-6 14 6 24 2s8-14 20-8c6 3 6 12 2 16-6 6-14 2-18 10s-12 10-18 4-14-18-10-24z" fill="#5fae5a"/></svg>
+    <div><h2>Better life on Earth</h2><p>Keeping people alive on Mars means inventing new ways to recycle water, grow food with very little space and power, and make medical care work far from a hospital. These same ideas can help farms in dry places, cities that need clean water, and doctors in remote areas. Past space programs gave us things like better water filters and the tiny cameras now found in phones.</p></div>
+  </article>
+  <article>
+    <svg viewBox="0 0 96 96" aria-hidden="true"><path d="M48 8c14 12 18 32 14 52H34C30 40 34 20 48 8z" fill="#f6ecdf"/><circle cx="48" cy="34" r="7" fill="#7fc8ff"/><path d="M34 60l-10 14 14-4zM62 60l10 14-14-4z" fill="#e8633a"/><path d="M40 64h16l-8 22z" fill="#ffc24d"/></svg>
+    <div><h2>The next explorers</h2><p>The first person to walk on Mars in the 2040s may be in middle school right now. Horizon wants students to see that space needs every kind of talent: engineers, doctors, farmers, coders, artists and writers. A mission this big takes the whole world working together.</p></div>
+  </article>
+</div></section>
+
+<!-- ===== Quiz ===== -->
+<style>
+.quiz{max-width:760px}
+.q{margin:0 0 24px;padding:20px 22px;border:1px solid var(--line);border-radius:16px;background:var(--bg)}
+.q legend{font-weight:700;padding:0 6px;font-size:18px}
+.q label{display:flex;align-items:center;gap:10px;min-height:44px;padding:4px 10px;border-radius:10px;cursor:pointer}
+.q label:hover{background:var(--panel)}
+.q input{width:20px;height:20px;accent-color:var(--mars)}
+.q .why2{margin:10px 0 0;font-size:15px}
+.ok{color:#9be29b}.no{color:#ff9a8a}
+#score{font:700 32px "Saira Condensed",sans-serif;color:var(--sand);margin-top:12px}
+.qbtns{display:flex;flex-wrap:wrap;gap:12px}
+</style>
+<section class="band alt"><div class="wrap quiz">
+  <h2>Mars quiz: are you mission-ready?</h2>
+  <p class="lead">Five questions. Choose an answer for each, then check your score.</p>
+  <form id="quiz"></form>
+  <div class="qbtns"><button class="btn" type="submit" form="quiz">Check my answers</button><button class="btn ghost" type="button" id="reset">Try again</button></div>
+  <p id="score" aria-live="polite"></p>
+</div></section>
+
+<footer><div class="wrap"><p>© <span id="year"></span> Beyond the Stars. Beyond is a fictional space program created for a website design project.</p></div></footer>
+
+<script src="site.js"></script>
+<script>
+{
+  // ===== Quiz questions: [question, choices, number of the right choice, explanation] =====
+  const QUIZ = [
+    ['How strong is gravity on Mars compared to Earth?', ['About the same', 'About 38%', 'About 10%'], 1, 'Mars gravity is about 38% of Earth\u2019s. A 100-pound backpack would feel like 38 pounds.'],
+    ['What is most of Mars\u2019s air made of?', ['Oxygen', 'Nitrogen', 'Carbon dioxide'], 2, 'Mars\u2019s thin air is about 95% carbon dioxide, so astronauts need spacesuits and oxygen machines.'],
+    ['How often do Earth and Mars line up for the best launch?', ['Every 26 months', 'Every year', 'Every 10 years'], 0, 'The best launch windows come about every 26 months.'],
+    ['How long is one day on Mars?', ['12 hours', 'About 24 hours and 37 minutes', '3 Earth days'], 1, 'A Mars day, called a sol, is only about 37 minutes longer than an Earth day.'],
+    ['Why do the crew hide behind water tanks during a solar storm?', ['Water blocks radiation well', 'To stay cool', 'To keep the water warm'], 0, 'Water is very good at absorbing harmful radiation from the Sun.']
+  ];
+
+  const form = document.getElementById('quiz');
+  form.innerHTML = QUIZ.map(([q, choices], i) => `
+    <fieldset class="q"><legend>${i + 1}. ${q}</legend>
+      ${choices.map((c, j) => `<label><input type="radio" name="q${i}" value="${j}"> ${c}</label>`).join('')}
+      <p class="why2" id="why${i}"></p>
+    </fieldset>`).join('');
+
+  form.addEventListener('submit', e => {
+    e.preventDefault();   // stay on the page instead of sending the form anywhere
+    let right = 0;
+    QUIZ.forEach(([, , answer, why], i) => {
+      const pick = form.querySelector(`input[name=q${i}]:checked`);
+      const out = document.getElementById('why' + i);
+      if (!pick) { out.className = 'why2 no'; out.textContent = 'Pick an answer for this one.'; return; }
+      const correct = Number(pick.value) === answer;
+      if (correct) right++;
+      out.className = 'why2 ' + (correct ? 'ok' : 'no');
+      out.textContent = (correct ? 'Correct! ' : 'Not quite. ') + why;
+    });
+    const msg = right === 5 ? 'You\u2019re ready for launch!' : right >= 3 ? 'Almost mission-ready.' : 'Keep training, explorer.';
+    document.getElementById('score').textContent = `${right} out of 5. ${msg}`;
+  });
+
+  document.getElementById('reset').addEventListener('click', () => {
+    form.reset();
+    for (const p of form.querySelectorAll('.why2')) p.textContent = '';
+    document.getElementById('score').textContent = '';
+  });
+}
+</script>
+</body>
+</html>

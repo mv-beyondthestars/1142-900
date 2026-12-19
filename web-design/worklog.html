@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Work log · Beyond the Stars</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@700&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top"><div class="wrap">
+  <a class="logo" href="index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="none" stroke="#f3d3a4" stroke-width="2"/><path d="M4 26a16 16 0 0 0 32 0z" fill="#e8633a"/><circle cx="27" cy="13" r="3" fill="#f6ecdf"/></svg>Beyond the Stars</a>
+  <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav id="nav" aria-label="Main"><ul>
+    <li><a href="index.html">Home</a></li><li><a href="mission.html">Mission</a></li><li><a href="crew.html">Crew</a></li><li><a href="technology.html">Technology</a></li><li><a href="impact.html">Why It Matters</a></li><li><a href="reference.html">Reference</a></li>
+  </ul></nav>
+</div></header>
+
+<section class="hero"><div class="wrap">
+  <p class="kicker"><a href="reference.html">Reference</a> › Work log</p>
+  <h1>Work log</h1>
+  <p class="lead">A record of every work session on this website: what was done, how long it took and who did it.</p>
+</div></section>
+
+<style>
+.team{display:flex;flex-wrap:wrap;gap:10px 28px;margin:0 0 24px;color:var(--dim)}
+.team b{color:var(--ink)}
+.log{width:100%;border-collapse:collapse;font-size:16px;background:var(--bg);border:1px solid var(--line)}
+.log th,.log td{text-align:left;padding:12px;border:1px solid var(--line);vertical-align:top}
+.log th{background:var(--panel);color:var(--sand);font-size:14px}
+.log td:first-child{width:3em;color:var(--dim);text-align:center}
+.log td:nth-child(2){white-space:nowrap}
+.log tbody td{height:52px}
+.log tfoot td{font-weight:700;background:var(--panel)}
+.hint{color:var(--dim);font-size:15px;margin-top:16px}
+@media(max-width:700px){
+  .log thead{display:none}
+  .log tr{display:grid;border-bottom:2px solid var(--line)}
+  .log td{border:0;height:auto!important;width:auto!important;text-align:left!important;padding:6px 12px 6px 9em;position:relative;min-height:34px}
+  .log td::before{content:attr(data-l);position:absolute;left:12px;width:8em;color:var(--dim);font-size:14px}
+}
+@media print{
+  .top,footer,.hint{display:none!important}
+  body,.band,.hero,.log,.log th,.log tfoot td{background:#fff!important;color:#000!important}
+  .hero{padding:0 0 12px}
+  .band{padding:0}
+  .log th,.log td{border-color:#666;color:#000}
+  h1{font-size:28px}
+  .lead,.team{color:#000}
+}
+</style>
+<section class="band" style="padding-top:24px"><div class="wrap">
+  <p class="team"><span><b>Event:</b> Website Design</span><span><b>Team ID#: </b><b><i>1142 - 900</i></b>  </span></p>
+
+  <table class="log">
+    <thead><tr><th>#</th><th>Date</th><th>Task</th><th>Time involved</th><th>Team member responsible (initials)</th><th>Comments</th></tr></thead>
+    <tbody>
+      <tr><td data-l="#">1</td><td data-l="Date">12/09/2027</td><td data-l="Task">Planning for what is going to be on website</td><td data-l="Time involved">30 Minutes</td><td data-l="Member">AS, SB, KA</td><td data-l="Comments">All team members</td></tr>
+      <tr><td data-l="#">2</td><td data-l="Date">12/10/2027</td><td data-l="Task">Started to create website</td><td data-l="Time involved">4 Hours 30 minutes</td><td data-l="Member">AS</td><td data-l="Comments">Website layout design</td></tr>
+      <tr><td data-l="#">3</td><td data-l="Date">12/16/2027</td><td data-l="Task">Adding reference page inclding worklog</td><td data-l="Time involved">1 Hour</td><td data-l="Member">KA</td><td data-l="Comments"></td></tr>
+      <tr><td data-l="#">4</td><td data-l="Date">12/17/2027</td><td data-l="Task">Research and design page</td><td data-l="Time involved">2 Hours</td><td data-l="Member">SB, AS</td><td data-l="Comments">Page design</td></tr>
+      <tr><td data-l="#">5</td><td data-l="Date">12/18/2027</td><td data-l="Task">Review and corrections</td><td data-l="Time involved">2 Hours 30 minutes</td><td data-l="Member">AS, SB, KA</td><td data-l="Comments"> Page rework</td></tr>
+      <tr><td data-l="#">6</td><td data-l="Date">12/18/2027</td><td data-l="Task">Publish website</td><td data-l="Time involved">1 Hour</td><td data-l="Member">AS</td><td data-l="Comments">Source code, URL</td></tr>
+    </tbody>
+    <tfoot><tr><td data-l=""></td><td data-l="" colspan="2">Total time</td><td data-l="Total">11 Hours 30 Minutes</td><td data-l="" colspan="2"></td></tr></tfoot>
+  </table>
+ </div></section>
+
+<footer><div class="wrap"><p>© <span id="year"></span> Beyond the Stars. Beyond is a fictional space program created for a website design project.</p><p><a href="reference.html">Sources and credits</a></p></div></footer>
+
+<script src="site.js"></script>
+</body>
+</html>

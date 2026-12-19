@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beyond the Stars</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@700&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top"><div class="wrap">
+  <a class="logo" href="index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="none" stroke="#f3d3a4" stroke-width="2"/><path d="M4 26a16 16 0 0 0 32 0z" fill="#e8633a"/><circle cx="27" cy="13" r="3" fill="#f6ecdf"/></svg>Beyond the Stars</a>
+  <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav id="nav" aria-label="Main"><ul>
+    <li><a href="index.html">Home</a></li><li><a href="mission.html">Mission</a></li><li><a href="crew.html">Crew</a></li><li><a href="technology.html">Technology</a></li><li><a href="impact.html">Why It Matters</a></li><li><a href="reference.html">Reference</a></li>
+  </ul></nav>
+</div></header>
+
+<!-- ===== Hero: 3D Mars ===== -->
+<style>
+.space{position:relative;min-height:min(88vh,820px);display:grid;align-items:center;overflow:hidden;background:radial-gradient(ellipse at 70% 55%,#2a1220 0%,var(--bg) 65%)}
+#mars{position:absolute;inset:0;width:100%;height:100%}
+.space .wrap{position:relative;width:100%;pointer-events:none}
+.space .copy{max-width:34rem;padding:48px 0}
+.space .copy>*{pointer-events:auto}
+.space .row{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.hint{position:absolute;right:20px;bottom:18px;color:var(--dim);font-size:14px;margin:0}
+@media(max-width:760px){.space{align-items:end}.space .copy{background:linear-gradient(transparent,var(--bg) 30%);padding-top:120px}}
+</style>
+<section class="space" aria-label="Mission overview">
+  <canvas id="mars" aria-label="Rotating 3D model of Mars with the Horizon spacecraft in orbit" role="img"></canvas>
+  <div class="wrap"><div class="copy">
+    <p class="kicker">Mission Beyond: Launch window November 2041</p>
+    <h1>Six people. One red planet. The first footsteps on Mars.</h1>
+    <p class="lead">Beyond the Stars is a space program with one big goal: land a human crew on Mars, live there for couple of days, and bring everyone home safely.</p>
+    <div class="row"><a class="btn" href="mission.html">Explore the mission</a><a class="btn ghost" href="crew.html">Meet the crew</a></div>
+  </div></div>
+  <p class="hint">Drag the planet to spin it</p>
+</section>
+
+<!-- ===== Key numbers ===== -->
+
+<!--
+<style>
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.stat{padding:32px 20px;border-right:1px solid var(--line)}
+.stat b{display:block;font:700 clamp(40px,5vw,60px)/1 "Saira Condensed",sans-serif;color:var(--sand)}
+.stat span{color:var(--dim)}
+</style>
+
+
+<section class="stats wrap" aria-label="Mission numbers">
+  <div class="stat"><b>7 months</b><span>travel time to Mars, each way</span></div>
+  <div class="stat"><b>500 days</b><span>living and working on the surface</span></div>
+  <div class="stat"><b>6</b><span>crew members from around the world</span></div>
+  <div class="stat"><b>22 min</b><span>longest delay for a radio message to reach Earth</span></div>
+</section>
+-->
+
+<!-- ===== Page cards ===== -->
+<style>
+.pages{margin-top:32px}
+.pages a.card{display:flex;flex-direction:column;gap:6px;text-decoration:none;color:var(--ink);transition:transform .2s,border-color .2s}
+.pages a.card:hover{transform:translateY(-4px);border-color:var(--mars)}
+.pages .card p{color:var(--dim);margin:0}
+.pages .go{margin-top:auto;padding-top:12px;color:var(--mars);font-weight:700}
+</style>
+<section class="band"><div class="wrap">
+  <h2>Why go to Mars?</h2>
+  <p class="lead">Mars is the most Earth-like planet we can reach. 
+    It has a solid surface, water ice, and a day about 37 minutes longer than Earth.
+    NASA currently operates four active robotic spacecraft at Mars—two surface rovers and two orbiters—with new missions actively in transit and development to prepare for eventual human exploration.
+    The Beyond program will send people to look for clues about how Mars was created.</p>
+  <div class="grid pages">
+    <a class="card" href="mission.html"><h3>The mission</h3><p>Four goals, a timeline from launch to splashdown, and an interactive map of the route to Mars.</p><span class="go">See the plan →</span></a>
+    <a class="card" href="crew.html"><h3>The crew</h3><p>Meet the pilot, geologist, doctor, engineer, biologist and commander chosen for the Beyond.</p><span class="go">Meet them →</span></a>
+    <a class="card" href="technology.html"><h3>The technology</h3><p>Take apart the spacecraft in 3D and learn how it keeps the crew alive for almost three years.</p><span class="go">Explore in 3D →</span></a>
+    <a class="card" href="impact.html"><h3>Why it matters</h3><p>What Beyond the Stars could teach us, how it helps life on Earth, and a quiz to test your Mars knowledge.</p><span class="go">Take the quiz →</span></a>
+  </div>
+</div></section>
+
+<footer><div class="wrap"><p>© <span id="year"></span> Beyond the Stars. Beyond is a fictional space program created for a website design project.</p></div></footer>
+
+<script src="site.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+{
+  // ===== 3D Mars with an orbiting spacecraft =====
+  const canvas = document.getElementById('mars');
+  if (window.THREE) {
+    const box = canvas.parentElement;
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 2000);
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+    renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+
+    // Put Mars on the right on wide screens, and higher up on phones.
+    const mars = new THREE.Group();
+    scene.add(mars);
+    function resize() {
+      const w = box.clientWidth, h = box.clientHeight;
+      renderer.setSize(w, h, false);
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+      const wide = w > 760;
+      mars.position.set(wide ? 4.2 : 0, wide ? 0 : 2.6, 0);
+      camera.position.set(0, 0, wide ? 16 : 19);
+    }
+    const ro = new ResizeObserver(resize);
+    ro.observe(box);
+
+    // Paint a Mars surface with code: rusty base, dark patches, white ice caps.
+    function marsSkin() {
+      const c = document.createElement('canvas');
+      c.width = 1024; c.height = 512;
+      const g = c.getContext('2d');
+      const grad = g.createLinearGradient(0, 0, 0, 512);
+      grad.addColorStop(0, '#b65a35'); grad.addColorStop(.5, '#c96a3e'); grad.addColorStop(1, '#a24c2c');
+      g.fillStyle = grad; g.fillRect(0, 0, 1024, 512);
+      for (let i = 0; i < 900; i++) {
+        g.globalAlpha = Math.random() * .35;
+        g.fillStyle = Math.random() < .6 ? '#6b2c17' : '#e39a66';
+        g.beginPath();
+        g.ellipse(Math.random() * 1024, 90 + Math.random() * 330, 4 + Math.random() * 40, 2 + Math.random() * 14, 0, 0, Math.PI * 2);
+        g.fill();
+      }
+      g.globalAlpha = .55; g.fillStyle = '#5a2414';            // a long canyon, like Valles Marineris
+      g.fillRect(380, 268, 260, 6);
+      g.globalAlpha = .9; g.fillStyle = '#f4eee8';             // polar ice caps
+      g.fillRect(0, 0, 1024, 22); g.fillRect(0, 494, 1024, 18);
+      return new THREE.CanvasTexture(c);
+    }
+    const planet = new THREE.Mesh(
+      new THREE.SphereGeometry(3, 64, 48),
+      new THREE.MeshStandardMaterial({ map: marsSkin(), roughness: 1 })
+    );
+    planet.rotation.z = 0.44;   // Mars is tilted about 25 degrees, close to Earth's tilt
+    mars.add(planet);
+
+    // A thin glowing atmosphere.
+    mars.add(new THREE.Mesh(
+      new THREE.SphereGeometry(3.12, 48, 32),
+      new THREE.MeshBasicMaterial({ color: 0xff9a66, transparent: true, opacity: .12, side: THREE.BackSide })
+    ));
+
+    // A tiny spacecraft built from simple shapes, on a tilted orbit.
+    const orbit = new THREE.Group();
+    orbit.rotation.set(0.35, 0, 0.2);
+    mars.add(orbit);
+    const ship = new THREE.Group();
+    const metal = new THREE.MeshStandardMaterial({ color: 0xdedede, metalness: .4, roughness: .4 });
+    const body = new THREE.Mesh(new THREE.CylinderGeometry(.12, .12, .7, 16), metal);
+    body.rotation.z = Math.PI / 2;
+    const panelMat = new THREE.MeshStandardMaterial({ color: 0x2b4fa8, metalness: .3, roughness: .5 });
+    const wing = new THREE.Mesh(new THREE.BoxGeometry(.12, .02, 1.1), panelMat);
+    ship.add(body, wing);
+    ship.position.x = 4.6;
+    orbit.add(ship);
+    const path = new THREE.Mesh(
+      new THREE.RingGeometry(4.58, 4.62, 128),
+      new THREE.MeshBasicMaterial({ color: 0xf3d3a4, transparent: true, opacity: .25, side: THREE.DoubleSide })
+    );
+    path.rotation.x = Math.PI / 2;
+    orbit.add(path);
+
+    // Stars.
+    const pts = [];
+    for (let i = 0; i < 2000; i++) {
+      const v = new THREE.Vector3(Math.random() - .5, Math.random() - .5, Math.random() - .5).normalize().multiplyScalar(200 + Math.random() * 400);
+      pts.push(v.x, v.y, v.z);
+    }
+    const sg = new THREE.BufferGeometry();
+    sg.setAttribute('position', new THREE.Float32BufferAttribute(pts, 3));
+    scene.add(new THREE.Points(sg, new THREE.PointsMaterial({ color: 0xffffff, size: 1.2 })));
+
+    // Light: the Sun is off to the upper left.
+    const sun = new THREE.DirectionalLight(0xfff2e0, 1.6);
+    sun.position.set(-10, 5, 8);
+    scene.add(sun, new THREE.AmbientLight(0x553344, .45));
+
+    // Drag to spin (no zoom, so scrolling the page still works).
+    const controls = new THREE.OrbitControls(camera, canvas);
+    controls.enableZoom = false;
+    controls.enablePan = false;
+    controls.enableDamping = true;
+    controls.target.set(0, 0, 0);
+
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function animate() {
+      requestAnimationFrame(animate);
+      if (!still) {
+        planet.rotation.y += 0.0015;
+        orbit.rotation.y += 0.006;
+        ship.rotation.y = -orbit.rotation.y;
+      }
+      controls.update();
+      renderer.render(scene, camera);
+    }
+    resize();
+    animate();
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The technology · Beyond the Stars</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@700&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top"><div class="wrap">
+  <a class="logo" href="index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="none" stroke="#f3d3a4" stroke-width="2"/><path d="M4 26a16 16 0 0 0 32 0z" fill="#e8633a"/><circle cx="27" cy="13" r="3" fill="#f6ecdf"/></svg>Beyond the Stars</a>
+  <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav id="nav" aria-label="Main"><ul>
+    <li><a href="index.html">Home</a></li><li><a href="mission.html">Mission</a></li><li><a href="crew.html">Crew</a></li><li><a href="technology.html">Technology</a></li><li><a href="impact.html">Why It Matters</a></li><li><a href="reference.html">Reference</a></li>
+  </ul></nav>
+</div></header>
+
+<section class="hero"><div class="wrap">
+  <p class="kicker">The technology</p>
+  <h1>Explore the Pathfinder spacecraft</h1>
+  <p class="lead">Pathfinder is the crew's home for 14 months of travel. Spin the 3D model, then click a part to find out what it does.</p>
+</div></section>
+
+<!-- ===== 3D spacecraft explorer ===== -->
+<style>
+.lab{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:24px;align-items:stretch}
+@media(max-width:900px){.lab{grid-template-columns:minmax(0,1fr)}}
+.view{position:relative;min-height:460px;border-radius:20px;overflow:hidden;border:1px solid var(--line);background:radial-gradient(ellipse at 50% 40%,#1e1530,#06040a 75%)}
+#ship{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:none}
+.view .hint{position:absolute;left:14px;bottom:12px;margin:0;font-size:14px;color:var(--dim);pointer-events:none}
+.parts{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.parts button{min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+.parts button[aria-pressed=true]{background:var(--mars);color:#1d0800;border-color:var(--mars);font-weight:700}
+#detail{border-left:4px solid var(--mars)}
+#detail h3{font-size:30px}
+#detail p{color:var(--dim)}
+#detail .num{color:var(--sand);font-weight:700}
+.fallback{position:absolute;inset:0;display:grid;place-items:center;padding:24px;text-align:center;color:var(--dim)}
+</style>
+<section class="band" style="padding-top:24px"><div class="wrap lab">
+  <div class="view">
+    <canvas id="ship" role="img" aria-label="3D model of the Pathfinder spacecraft"></canvas>
+    <p class="hint">Drag to spin · scroll to zoom · click a part</p>
+  </div>
+  <div>
+    <div class="parts" id="parts" role="group" aria-label="Spacecraft parts"></div>
+    <div class="card" id="detail" aria-live="polite"></div>
+  </div>
+</div></section>
+
+<!-- ===== Living off the land ===== -->
+<style>
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:20px;margin-top:28px}
+.flow .card h3{color:var(--sand)}
+.flow .card p{color:var(--dim);margin:0}
+.arrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 0 14px;font-weight:700}
+.arrow span{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:4px 10px;font-size:15px}
+</style>
+<section class="band alt"><div class="wrap">
+  <h2>Making what they need on Mars</h2>
+  <p class="lead">Carrying everything from Earth would make the rocket too heavy to launch. So crew makes air, water, fuel and food on Mars itself.</p>
+  <div class="flow">
+    <div class="card"><h3>Oxygen to breathe</h3><div class="arrow"><span>Martian air (CO₂)</span>→<span>Oxygen</span></div><p>Mars's air is about 95% carbon dioxide. A machine splits it to free the oxygen. NASA's small MOXIE experiment proved this works on Mars in 2021.</p></div>
+    <div class="card"><h3>Water</h3><div class="arrow"><span>Underground ice</span>→<span>Water</span></div><p>Ice hides just under the surface in many places. Robots dig it up and melt it. Used water is cleaned and recycled over and over.</p></div>
+    <div class="card"><h3>Rocket fuel</h3><div class="arrow"><span>CO₂ + water</span>→<span>Methane + oxygen</span></div><p>The same ingredients can be turned into rocket fuel, so the trip home is fueled with Martian air.</p></div>
+    <div class="card"><h3>Food</h3><div class="arrow"><span>LED lights + water</span>→<span>Fresh crops</span></div><p>A greenhouse grows lettuce, potatoes and tomatoes to add fresh food to the packaged meals.</p></div>
+  </div>
+</div></section>
+
+<footer><div class="wrap"><p>© <span id="year"></span> Beyond the Stars. Beyond is a fictional space program created for a website design project.</p></div></footer>
+
+<script src="site.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+{
+  // ===== Facts about each part of the spacecraft =====
+  const PARTS = [
+    { id: 'habitat', name: 'Crew habitat', num: '6 people · 14 months',
+      text: 'The living area, about the size of a small two-story house. It holds sleeping pods, a kitchen, a gym and the science lab. The crew spends most of the trip here.' },
+    { id: 'shelter', name: 'Storm shelter', num: 'Walls of water',
+      text: 'The Sun sometimes blasts out dangerous radiation. When that happens, the crew hides in this small room, surrounded by the ship\u2019s water tanks. Water is very good at blocking radiation.' },
+    { id: 'solar', name: 'Solar arrays', num: '4 giant wings',
+      text: 'These panels turn sunlight into electricity for the whole ship. Near Mars, sunlight is less than half as strong as near Earth, so the wings have to be huge.' },
+    { id: 'engines', name: 'Engines', num: 'Methane + oxygen',
+      text: 'The rocket engines push Pathfinder out of Earth orbit, slow it down at Mars, and fire again to start the trip home.' },
+    { id: 'lander', name: 'Mars lander', num: '7 minutes to land',
+      text: 'The lander carries the crew from orbit down to the surface. It uses a heat shield, parachutes and rockets to slow from over 20,000 km/h to a gentle touchdown.' },
+    { id: 'antenna', name: 'High-gain antenna', num: 'Up to 22-minute delay',
+      text: 'This dish beams messages, video and science data to Earth. Radio waves travel at the speed of light, but Mars is so far away that each message takes 3 to 22 minutes.' }
+  ];
+
+  const detail = document.getElementById('detail');
+  const pbox = document.getElementById('parts');
+  pbox.innerHTML = PARTS.map(p => `<button type="button" data-id="${p.id}" aria-pressed="false">${p.name}</button>`).join('');
+
+  let highlight = () => {};   // replaced below once the 3D model exists
+  function select(id) {
+    const p = PARTS.find(x => x.id === id);
+    detail.innerHTML = '';
+    const h = document.createElement('h3'); h.textContent = p.name;
+    const n = document.createElement('p'); n.className = 'num'; n.textContent = p.num;
+    const t = document.createElement('p'); t.textContent = p.text;
+    detail.append(h, n, t);
+    for (const b of pbox.children) b.setAttribute('aria-pressed', b.dataset.id === id);
+    highlight(id);
+  }
+  pbox.addEventListener('click', e => { const b = e.target.closest('button'); if (b) select(b.dataset.id); });
+
+  // ===== Build the 3D model from simple shapes =====
+  const canvas = document.getElementById('ship');
+  if (!window.THREE) {
+    canvas.insertAdjacentHTML('afterend', '<p class="fallback">The 3D model needs an internet connection to load. You can still use the part buttons.</p>');
+  } else {
+    const box = canvas.parentElement;
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 500);
+    camera.position.set(9, 5, 11);
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+    renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+    const resize = () => { const w = box.clientWidth, h = box.clientHeight; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); };
+    const ro = new ResizeObserver(resize);
+    ro.observe(box);
+
+    scene.add(new THREE.AmbientLight(0x667788, .7));
+    const key = new THREE.DirectionalLight(0xffffff, 1.3); key.position.set(5, 8, 6); scene.add(key);
+    const rim = new THREE.DirectionalLight(0xe8633a, .6); rim.position.set(-6, -2, -5); scene.add(rim);
+
+    const controls = new THREE.OrbitControls(camera, canvas);
+    controls.enableDamping = true; controls.minDistance = 6; controls.maxDistance = 25; controls.enablePan = false;
+
+    // Each part is a group of meshes, so we can light up the whole part at once.
+    const ship = new THREE.Group();
+    scene.add(ship);
+    const groups = {};
+    const mat = (color, metal = .3) => new THREE.MeshStandardMaterial({ color, metalness: metal, roughness: .5 });
+    function part(id, ...meshes) {
+      const g = new THREE.Group();
+      for (const m of meshes) { m.userData.part = id; g.add(m); }
+      groups[id] = g; ship.add(g);
+      return g;
+    }
+    const rotZ = m => { m.rotation.z = Math.PI / 2; return m; };
+
+    // Habitat: a long white cylinder along the x axis.
+    part('habitat', rotZ(new THREE.Mesh(new THREE.CylinderGeometry(1, 1, 4, 32), mat(0xeeeeee))));
+    // Storm shelter: a short orange ring inside the middle of the habitat, peeking out.
+    part('shelter', rotZ(new THREE.Mesh(new THREE.CylinderGeometry(1.06, 1.06, .7, 32), mat(0xe8633a))));
+    // Engines: three cones at the back.
+    const engines = [-0.45, 0, 0.45].map(z => {
+      const c = new THREE.Mesh(new THREE.ConeGeometry(.35, .9, 24, 1, true), mat(0x555a66, .8));
+      c.rotation.z = -Math.PI / 2; c.position.set(-3.2, 0, z); return c;
+    });
+    const tank = rotZ(new THREE.Mesh(new THREE.CylinderGeometry(.8, .8, 1.2, 24), mat(0xb9b2a6)));
+    tank.position.x = -2.4;
+    part('engines', tank, ...engines);
+    // Solar arrays: four flat blue wings on a beam.
+    const wings = [];
+    for (const side of [-1, 1]) for (const off of [-0.9, 0.9]) {
+      const w = new THREE.Mesh(new THREE.BoxGeometry(1.4, .05, 3.4), mat(0x2b4fa8));
+      w.position.set(off, 0, side * 3.1); wings.push(w);
+    }
+    const beam = new THREE.Mesh(new THREE.BoxGeometry(.12, .12, 9), mat(0x999999, .7));
+    part('solar', beam, ...wings);
+    // Lander: a cone with a heat shield, docked at the front.
+    const capsule = new THREE.Mesh(new THREE.ConeGeometry(.9, 1.4, 32), mat(0xdedede));
+    capsule.rotation.z = -Math.PI / 2; capsule.position.x = 3.2;
+    const shield = rotZ(new THREE.Mesh(new THREE.CylinderGeometry(.95, .95, .12, 32), mat(0x3a2a22)));
+    shield.position.x = 2.5;
+    part('lander', capsule, shield);
+    // Antenna: a dish on a short pole on top.
+    const pole = new THREE.Mesh(new THREE.CylinderGeometry(.05, .05, .9, 8), mat(0x999999, .7));
+    pole.position.set(.8, 1.4, 0);
+    const dish = new THREE.Mesh(new THREE.SphereGeometry(.6, 24, 12, 0, Math.PI * 2, 0, Math.PI / 3), mat(0xf3d3a4));
+    dish.position.set(.8, 1.9, 0); dish.rotation.x = Math.PI;
+    part('antenna', pole, dish);
+
+    // Light up one part by making it glow, and dim the glow on the others.
+    highlight = id => {
+      for (const [k, g] of Object.entries(groups)) {
+        g.traverse(m => { if (m.material) m.material.emissive.setHex(k === id ? 0x7a2a10 : 0x000000); });
+      }
+    };
+
+    // Click a part in 3D: shoot a ray from the camera through the mouse.
+    const ray = new THREE.Raycaster(), mouse = new THREE.Vector2();
+    let down = null;
+    canvas.addEventListener('pointerdown', e => { down = [e.clientX, e.clientY]; });
+    canvas.addEventListener('pointerup', e => {
+      if (!down || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 6) return;
+      const r = canvas.getBoundingClientRect();
+      mouse.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
+      ray.setFromCamera(mouse, camera);
+      const hit = ray.intersectObjects(ship.children, true)[0];
+      if (hit) select(hit.object.userData.part);
+    });
+
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    (function animate() {
+      requestAnimationFrame(animate);
+      if (!still) ship.rotation.y += 0.002;
+      controls.update();
+      renderer.render(scene, camera);
+    })();
+    resize();
+  }
+  select('habitat');
+}
+</script>
+</body>
+</html>

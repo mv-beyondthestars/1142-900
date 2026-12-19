@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The crew · Beyond the Stars</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@700&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top"><div class="wrap">
+  <a class="logo" href="index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="none" stroke="#f3d3a4" stroke-width="2"/><path d="M4 26a16 16 0 0 0 32 0z" fill="#e8633a"/><circle cx="27" cy="13" r="3" fill="#f6ecdf"/></svg>Beyond the Stars</a>
+  <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav id="nav" aria-label="Main"><ul>
+    <li><a href="index.html">Home</a></li><li><a href="mission.html">Mission</a></li><li><a href="crew.html">Crew</a></li><li><a href="technology.html">Technology</a></li><li><a href="impact.html">Why It Matters</a></li><li><a href="reference.html">Reference</a></li>
+  </ul></nav>
+</div></header>
+
+<section class="hero"><div class="wrap">
+  <p class="kicker">The crew</p>
+  <h1>Six explorers, one team</h1>
+  <p class="lead">Messages to Earth can take up to 22 minutes, so the crew must solve problems on their own instead of waiting for help. Each astronaut is an expert in one area and also knows how to handle another job if needed.</p>
+</div></section>
+
+<!-- ===== Crew cards with filter buttons ===== -->
+<style>
+.filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:28px}
+.filters button{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--sand);color:#1d0800;border-color:var(--sand);font-weight:700}
+.person{display:flex;flex-direction:column;gap:10px}
+.person svg{width:88px;height:88px}
+.person h3{margin:0}
+.role{color:var(--mars);font-weight:700;margin:0}
+.person dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;margin:0;font-size:15px}
+.person dt{color:var(--dim)}
+.person dd{margin:0}
+.person .fact{margin:0;color:var(--dim);font-size:15px;border-top:1px solid var(--line);padding-top:10px}
+.sample{font-size:14px;color:var(--dim);margin-top:20px}
+</style>
+<section class="band"><div class="wrap">
+  <h2>Meet the Beyond the Stars crew</h2>
+  <div class="filters" id="filters" role="group" aria-label="Filter crew by team"></div>
+  <div class="grid" id="crew"></div>
+  <p class="sample">The crew members are fictional characters invented for this project.</p>
+</div></section>
+
+<!-- ===== Training ===== -->
+<style>
+.train{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:20px;margin-top:28px}
+.train .card b{display:block;font:700 40px/1 "Saira Condensed",sans-serif;color:var(--sand)}
+.train .card p{margin:6px 0 0;color:var(--dim)}
+</style>
+<section class="band alt"><div class="wrap">
+  <h2>Getting ready takes six years</h2>
+  <p class="lead">Before launch, the crew trains together in places that feel a little like Mars.</p>
+  <div class="train">
+    <div class="card"><b>520 days</b><p>living sealed inside a practice habitat on Earth, to learn how the team handles stress and isolation.</p></div>
+    <div class="card"><b>Desert</b><p>field geology trips to dry, rocky deserts that look like the Martian surface.</p></div>
+    <div class="card"><b>Underwater</b><p>practice spacewalks in giant pools, where floating feels a lot like low gravity.</p></div>
+    <div class="card"><b>Two jobs</b><p>every crew member learns a backup skill, such as first aid, repairs or flying the lander.</p></div>
+  </div>
+</div></section>
+
+<footer><div class="wrap"><p>© <span id="year"></span> Beyond the Stars. Beyond is a fictional space program created for a website design project.</p></div></footer>
+
+<script src="site.js"></script>
+<script>
+{
+  // ===== The crew list. Change a line here and the page updates. =====
+  const CREW = [
+    { name: 'Shan Karan', role: 'Commander', team: 'Flight', from: 'India', skill: 'Leadership, former test pilot', backup: 'Lander pilot', fact: 'Has flown 14 different types of aircraft.', color: '#e8633a' },
+    { name: 'Lucas Ferreira', role: 'Pilot', team: 'Flight', from: 'Brazil', skill: 'Spacecraft docking and landing', backup: 'Navigation', fact: 'Practiced the Mars landing over 2,000 times in a simulator.', color: '#7fc8ff' },
+    { name: 'Hana Sato', role: 'Geologist', team: 'Science', from: 'Japan', skill: 'Ancient rocks and lake beds', backup: 'Rover driver', fact: 'Will choose which rock samples travel home to Earth.', color: '#f3d3a4' },
+    { name: 'Priya Raman', role: 'Flight surgeon', team: 'Health', from: 'India', skill: 'Space medicine', backup: 'Biologist', fact: 'Is the only doctor for 225 million kilometers in every direction.', color: '#ff8fa3' },
+    { name: 'Erik Lindqvist', role: 'Engineer', team: 'Systems', from: 'Sweden', skill: 'Life support and power', backup: 'Habitat repairs', fact: 'Can rebuild the oxygen machine with his eyes closed. Really.', color: '#9be29b' },
+    { name: 'Sofia Mendes', role: 'Biologist', team: 'Science', from: 'Portugal', skill: 'Searching for signs of life', backup: 'Greenhouse farmer', fact: 'Grows the crew\u2019s lettuce, tomatoes and potatoes on Mars.', color: '#c7a6ff' }
+  ];
+
+  // Draw a round badge with the person's initials.
+  const badge = p => {
+    const ini = p.name.split(' ').map(w => w[0]).join('');
+    return `<svg viewBox="0 0 88 88" aria-hidden="true"><circle cx="44" cy="44" r="42" fill="#0a0710" stroke="${p.color}" stroke-width="4"/><path d="M14 60a32 32 0 0 0 60 0z" fill="${p.color}" opacity=".35"/><text x="44" y="52" text-anchor="middle" font-family="Saira Condensed, sans-serif" font-weight="700" font-size="28" fill="#f6ecdf">${ini}</text></svg>`;
+  };
+
+  const box = document.getElementById('crew');
+  function show(team) {
+    box.innerHTML = CREW.filter(p => team === 'All' || p.team === team).map(p => `
+      <article class="card person">
+        ${badge(p)}
+        <h3>${p.name}</h3>
+        <p class="role">${p.role}</p>
+        <dl><dt>From</dt><dd>${p.from}</dd><dt>Expert in</dt><dd>${p.skill}</dd><dt>Backup job</dt><dd>${p.backup}</dd></dl>
+        <p class="fact">${p.fact}</p>
+      </article>`).join('');
+  }
+
+  // Filter buttons: one for each team, plus "All".
+  const teams = ['All', ...new Set(CREW.map(p => p.team))];
+  const fbox = document.getElementById('filters');
+  fbox.innerHTML = teams.map(t => `<button type="button" data-team="${t}" aria-pressed="${t === 'All'}">${t}</button>`).join('');
+  fbox.addEventListener('click', e => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    for (const x of fbox.children) x.setAttribute('aria-pressed', x === b);
+    show(b.dataset.team);
+  });
+  show('All');
+}
+</script>
+</body>
+</html>
